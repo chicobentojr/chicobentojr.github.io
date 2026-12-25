@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a9bfd6">
+  <title>Protótipo: cortar, empilhar, vender</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-qDQZGpgt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4_CVrkve.css">
+</head>
+<body>
+  <canvas id="field" aria-label="Campo do jogo. Mova com as setas ou WASD."></canvas>
+  <div id="floats" aria-hidden="true"></div>
+
+  <header class="hud">
+    <div class="bar">
+    <div class="chips">
+      <p class="chip"><span class="dot money"></span><span class="sr">Dinheiro</span> <b id="money">$0</b></p>
+      <p class="chip" id="load-chip"><span class="dot log"></span><span class="sr">Toras</span> <b id="load">0/6</b></p>
+    </div>
+    <div class="chips">
+      <button type="button" id="sound" aria-pressed="true">Som</button>
+      <button type="button" id="open-report">Resultado</button>
+    </div>
+    </div>
+    <p id="goal" role="status"></p>
+  </header>
+
+  <div id="hint" aria-hidden="true">
+    <div class="hint-stick"><i></i></div>
+    <p class="for-touch">Arraste o dedo para andar</p>
+    <p class="for-mouse">Ande com WASD, setas ou arrastando o mouse</p>
+  </div>
+  <div id="stick" hidden aria-hidden="true"><i></i></div>
+
+  <dialog id="report" aria-labelledby="report-title">
+    <h1 id="report-title">Resultado do teste</h1>
+    <p id="report-lead"></p>
+    <pre id="report-text"></pre>
+    <div class="actions">
+      <button type="button" id="resume" class="primary">Continuar jogando</button>
+      <button type="button" id="copy">Copiar resultado</button>
+      <button type="button" id="restart">Recomeçar do zero</button>
+    </div>
+    <p id="copy-status" role="status"></p>
+  </dialog>
+  <p id="fatal" role="alert" hidden></p>
+</body>
+</html>
