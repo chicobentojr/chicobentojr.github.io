@@ -20,8 +20,8 @@
   <meta property="og:image:alt" content="Lenhador de casaco laranja ao lado de uma fogueira acesa na neve">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9541e' d='M16 1c2 7 10 9 10 19a10 10 0 0 1-20 0c0-5 3-7 4-11 3 1 4 3 4 5 2-3 3-8 2-13z'/%3E%3Cpath fill='%23ffe28a' d='M16 16c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-D0X9I20F.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-4_CVrkve.css">
+  <script type="module" crossorigin src="./assets/index-CgDas6LD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D7CdnjIA.css">
 </head>
 <body>
   <canvas id="field" aria-label="Campo do jogo. Mova com as setas ou WASD."></canvas>
@@ -31,11 +31,10 @@
     <div class="bar">
     <div class="chips">
       <p class="chip"><span class="dot money"></span><span class="sr">Dinheiro</span> <b id="money">$0</b></p>
-      <p class="chip" id="load-chip"><span class="dot log"></span><span class="sr">Toras</span> <b id="load">0/6</b></p>
+      <p class="chip" id="load-chip"><span class="dot log"></span><span class="sr">Mochila</span> <b id="load">0/6</b></p>
     </div>
     <div class="chips">
-      <button type="button" id="sound" aria-pressed="true">Som</button>
-      <button type="button" id="open-report">Resultado</button>
+      <button type="button" id="pause">Pausa</button>
     </div>
     </div>
     <p id="goal" role="status"></p>
@@ -48,16 +47,20 @@
   </div>
   <div id="stick" hidden aria-hidden="true"><i></i></div>
 
-  <dialog id="report" aria-labelledby="report-title">
-    <h1 id="report-title">Resultado do teste</h1>
-    <p id="report-lead"></p>
-    <pre id="report-text"></pre>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <h1 id="menu-title">Pausa</h1>
+    <p id="menu-lead"></p>
     <div class="actions">
-      <button type="button" id="resume" class="primary">Continuar jogando</button>
+      <button type="button" id="resume" class="primary" autofocus>Continuar</button>
       <button type="button" id="copy">Copiar resultado</button>
-      <button type="button" id="restart">Recomeçar do zero</button>
+      <button type="button" id="sound" aria-pressed="true">Som ligado</button>
+      <button type="button" id="restart">Reiniciar</button>
     </div>
     <p id="copy-status" role="status"></p>
+    <details id="report">
+      <summary>Ver resultado</summary>
+      <pre id="report-text"></pre>
+    </details>
   </dialog>
   <p id="fatal" role="alert" hidden></p>
 </body>
