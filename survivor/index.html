@@ -20,8 +20,8 @@
   <meta property="og:image:alt" content="Lenhador de casaco laranja ao lado de uma fogueira acesa na neve">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9541e' d='M16 1c2 7 10 9 10 19a10 10 0 0 1-20 0c0-5 3-7 4-11 3 1 4 3 4 5 2-3 3-8 2-13z'/%3E%3Cpath fill='%23ffe28a' d='M16 16c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-cqMMK1Xf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B6HlhB2h.css">
+  <script type="module" crossorigin src="./assets/index-Crb9XI0e.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CP1Legrl.css">
 </head>
 <body>
   <canvas id="field" aria-label="Campo do jogo. Mova com as setas ou WASD."></canvas>
@@ -30,7 +30,7 @@
   <header class="hud">
     <div class="bar">
     <div class="chips">
-      <p class="chip"><span class="dot money"></span><span class="sr">Dinheiro</span> <b id="money">$0</b></p>
+      <p class="chip" id="money-chip"><span class="dot money"></span><span class="sr">Dinheiro</span> <b id="money">$0</b></p>
       <p class="chip" id="load-chip"><span class="dot log"></span><span class="sr">Mochila</span> <b id="load">0/6</b></p>
       <p class="chip" id="parts-chip" hidden><span class="dot part"></span><span class="sr">Peças</span> <b id="parts">0</b></p>
     </div>
@@ -38,7 +38,8 @@
       <button type="button" id="pause">Pausa</button>
     </div>
     </div>
-    <p id="goal" role="status"></p>
+    <p id="goal" aria-hidden="true"></p>
+    <p id="say" class="sr" role="status"></p>
   </header>
 
   <div id="hint" aria-hidden="true">
@@ -53,6 +54,7 @@
     <p id="menu-lead"></p>
     <div class="actions">
       <button type="button" id="resume" class="primary" autofocus>Continuar</button>
+      <button type="button" id="open-crew">Ajudantes</button>
       <button type="button" id="copy">Copiar resultado</button>
       <button type="button" id="sound" aria-pressed="true">Som ligado</button>
       <button type="button" id="restart">Reiniciar</button>
@@ -63,6 +65,18 @@
       <summary>Ver resultado</summary>
       <pre id="report-text"></pre>
     </details>
+  </dialog>
+  <dialog id="crew" aria-labelledby="crew-title">
+    <h1 id="crew-title">Ajudantes</h1>
+    <p id="crew-note">O ganho por minuto cai se você colhe no mesmo lugar que eles.</p>
+    <ul id="crew-list"></ul>
+    <div class="actions"><button type="button" id="close-crew" class="primary" autofocus>Voltar</button></div>
+  </dialog>
+  <dialog id="away" aria-labelledby="away-title">
+    <h1 id="away-title">Enquanto você esteve fora</h1>
+    <ul id="away-list"></ul>
+    <p id="away-total"></p>
+    <div class="actions"><button type="button" id="close-away" class="primary" autofocus>Continuar</button></div>
   </dialog>
   <p id="fatal" role="alert" hidden></p>
 </body>
