@@ -20,8 +20,8 @@
   <meta property="og:image:alt" content="Lenhador de casaco laranja ao lado de uma fogueira acesa na neve">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9541e' d='M16 1c2 7 10 9 10 19a10 10 0 0 1-20 0c0-5 3-7 4-11 3 1 4 3 4 5 2-3 3-8 2-13z'/%3E%3Cpath fill='%23ffe28a' d='M16 16c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-hs5pFuK4.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D9j4y3XL.css">
+  <script type="module" crossorigin src="./assets/index-DzKGyoB2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CenDbIbQ.css">
 </head>
 <body>
   <canvas id="field" aria-label="Campo do jogo. Mova com as setas ou WASD."></canvas>
@@ -30,12 +30,14 @@
   <header class="hud">
     <div class="bar">
     <div class="chips">
-      <p class="chip" id="money-chip"><span class="dot money"></span><span class="sr">Dinheiro</span> <b id="money">$0</b></p>
-      <p class="chip" id="load-chip"><span class="dot log"></span><span class="sr">Mochila</span> <b id="load">0/6</b></p>
-      <p class="chip" id="parts-chip" hidden><span class="dot part"></span><span class="sr">Peças</span> <b id="parts">0</b></p>
+      <p class="chip" id="money-chip" data-icon="money"><span class="sr">Dinheiro</span> <b id="money">$0</b></p>
+      <p class="chip" id="load-chip" data-icon="pack"><span class="sr">Mochila</span> <b id="load">0/6</b></p>
+      <p class="chip" id="parts-chip" data-icon="part" hidden><span class="sr">Peças</span> <b id="parts">0</b></p>
+      <span id="mats"></span>
+      <p class="chip" id="flame-chip" data-icon="torch" hidden><span class="sr">Tocha</span> <b id="flame">100%</b></p>
     </div>
     <div class="chips">
-      <button type="button" id="pause">Pausa</button>
+      <button type="button" id="pause" data-icon="pause" aria-label="Pausa"></button>
     </div>
     </div>
     <p id="goal" aria-hidden="true"></p>
@@ -47,37 +49,73 @@
     <p class="for-touch">Arraste o dedo para andar</p>
     <p class="for-mouse">Ande com WASD, setas ou arrastando o mouse</p>
   </div>
+  <p id="tag" aria-hidden="true"><b id="tag-title"></b><span id="tag-note"></span><span id="tag-need"></span></p>
   <div id="stick" hidden aria-hidden="true"><i></i></div>
 
+  <section id="sheet" aria-label="Ferreiro" hidden></section>
+
+  <dialog id="hello" aria-labelledby="hello-title">
+    <form method="dialog">
+      <h1 id="hello-title">Survivor</h1>
+      <p>Está frio lá fora. Consegue acender a fogueira?</p>
+      <label class="field">Seu nome (opcional)
+        <input id="hello-name" type="text" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="hello-random hello-note">
+      </label>
+      <p id="hello-random"></p>
+      <div class="actions"><button class="primary" id="hello-play" data-icon="play" autofocus>Jogar</button></div>
+      <p id="hello-note" hidden>O jogo envia seu nome, seu progresso e dados de desempenho para o autor. Dá para desligar na pausa.</p>
+    </form>
+  </dialog>
   <dialog id="menu" aria-labelledby="menu-title">
     <h1 id="menu-title">Pausa</h1>
     <p id="menu-lead"></p>
     <div class="actions">
-      <button type="button" id="resume" class="primary" autofocus>Continuar</button>
-      <button type="button" id="open-crew">Ajudantes</button>
-      <button type="button" id="copy">Copiar resultado</button>
-      <button type="button" id="sound" aria-pressed="true">Som ligado</button>
-      <button type="button" id="restart">Reiniciar</button>
+      <button type="button" id="resume" class="primary" data-icon="play" autofocus>Continuar</button>
+      <button type="button" id="open-progress" data-icon="progress">Progresso</button>
+      <button type="button" id="copy" data-icon="copy" hidden>Copiar resultado</button>
+      <button type="button" id="sound" data-icon="sound" aria-pressed="true"><span id="sound-label">Som ligado</span></button>
+      <button type="button" id="restart" data-icon="restart"><span id="restart-label">Reiniciar</span></button>
     </div>
     <p id="copy-status" role="status"></p>
     <p id="silent" class="for-touch">Sem som? No iPhone, o modo silencioso também cala o jogo.</p>
+    <label class="field" id="nickname-field">Seu nome ou apelido
+      <input id="nickname" type="text" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+    </label>
     <section id="sharing" aria-label="Envio dos resultados" hidden>
       <p id="sharing-note"></p>
-      <label class="field">Apelido (opcional)
-        <input id="nickname" type="text" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done">
-      </label>
       <label class="check"><input id="share" type="checkbox"> Enviar meus resultados</label>
     </section>
-    <details id="report">
+    <details id="report" hidden>
       <summary>Ver resultado</summary>
       <pre id="report-text"></pre>
     </details>
   </dialog>
-  <dialog id="crew" aria-labelledby="crew-title">
-    <h1 id="crew-title">Ajudantes</h1>
-    <p id="crew-note">O ganho por minuto cai se você colhe no mesmo lugar que eles.</p>
-    <ul id="crew-list"></ul>
-    <div class="actions"><button type="button" id="close-crew" class="primary" autofocus>Voltar</button></div>
+  <dialog id="progress" aria-labelledby="progress-title">
+    <div class="top">
+      <h1 id="progress-title">Progresso</h1>
+      <div role="tablist" aria-labelledby="progress-title">
+        <button type="button" role="tab" id="tab-next" aria-controls="panel-next" data-icon="progress">Próximo passo</button>
+        <button type="button" role="tab" id="tab-stock" aria-controls="panel-stock" data-icon="log">Recursos</button>
+        <button type="button" role="tab" id="tab-crew" aria-controls="panel-crew" data-icon="crew">Ajudantes</button>
+      </div>
+    </div>
+    <div role="tabpanel" id="panel-next" aria-labelledby="tab-next" tabindex="0">
+      <p id="now"></p>
+      <ul id="next-list" class="cards"></ul>
+      <section id="near" aria-labelledby="near-title">
+        <h2 id="near-title">Outras melhorias</h2>
+        <ul id="near-list" class="cards"></ul>
+      </section>
+    </div>
+    <div role="tabpanel" id="panel-stock" aria-labelledby="tab-stock" tabindex="0">
+      <section aria-labelledby="kept-title"><h2 id="kept-title">Guardados</h2><ul id="kept-list" class="stocks"></ul></section>
+      <section aria-labelledby="sold-title"><h2 id="sold-title">Para vender</h2><ul id="sold-list" class="stocks"></ul></section>
+    </div>
+    <div role="tabpanel" id="panel-crew" aria-labelledby="tab-crew" tabindex="0">
+      <p>O ganho por minuto cai se você colhe no mesmo lugar que eles.</p>
+      <ul id="crew-list"></ul>
+    </div>
+    <div class="actions"><button type="button" id="close-progress" class="primary">Voltar</button></div>
   </dialog>
   <dialog id="away" aria-labelledby="away-title">
     <h1 id="away-title">Enquanto você esteve fora</h1>
