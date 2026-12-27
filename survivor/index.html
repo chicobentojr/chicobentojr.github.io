@@ -22,8 +22,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9541e' d='M16 1c2 7 10 9 10 19a10 10 0 0 1-20 0c0-5 3-7 4-11 3 1 4 3 4 5 2-3 3-8 2-13z'/%3E%3Cpath fill='%23ffe28a' d='M16 16c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z'/%3E%3C/svg%3E">
   <!-- "Instalar o jogo". Os ícones dele são gerados ao publicar, por icones.mjs. -->
   <link rel="manifest" href="./manifesto.webmanifest">
-  <script type="module" crossorigin src="./assets/index-CxlYXmr4.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DBf66stB.css">
+  <script type="module" crossorigin src="./assets/index-AsHkb-e6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DIo93fuZ.css">
 </head>
 <body>
   <canvas id="field" aria-label="Campo do jogo. Mova com as setas ou WASD."></canvas>
@@ -75,6 +75,7 @@
     <div class="actions">
       <button type="button" id="resume" class="primary" data-icon="play" autofocus><span id="resume-label">Continuar</span></button>
       <button type="button" id="open-progress" data-icon="progress">Progresso</button>
+      <button type="button" id="open-talk" data-icon="talk" hidden><span id="open-talk-label"></span></button>
       <button type="button" id="install" data-icon="fire" hidden>Instalar o jogo</button>
       <button type="button" id="copy" data-icon="copy" hidden>Copiar resultado</button>
       <button type="button" id="sound" data-icon="sound" aria-pressed="true"><span id="sound-label">Som ligado</span></button>
@@ -93,6 +94,25 @@
       <summary>Ver resultado</summary>
       <pre id="report-text"></pre>
     </details>
+  </dialog>
+  <dialog id="talk" aria-labelledby="talk-title">
+    <h1 id="talk-title" tabindex="-1" autofocus>Fale com quem fez o jogo</h1>
+    <label class="field" for="talk-text">O que você está achando do jogo?</label>
+    <p id="talk-hint">Vale problema, ideia ou elogio.</p>
+    <textarea id="talk-text" rows="5" autocapitalize="sentences" aria-describedby="talk-hint talk-note"></textarea>
+    <p id="talk-count"></p>
+    <p id="talk-note"></p>
+    <div class="actions">
+      <p id="talk-status" role="status"></p>
+      <button type="button" id="send-talk" class="primary">Enviar</button>
+      <button type="button" id="close-talk">Voltar</button>
+    </div>
+  </dialog>
+  <dialog id="thanks" aria-labelledby="thanks-title">
+    <span class="done" aria-hidden="true">✓</span>
+    <h1 id="thanks-title">Recebido, obrigado!</h1>
+    <p id="thanks-lead">Quem fez o jogo lê todas as mensagens.</p>
+    <div class="actions"><button type="button" id="close-thanks" class="primary" autofocus>Voltar ao jogo</button></div>
   </dialog>
   <dialog id="whatsnew" aria-labelledby="whatsnew-title">
     <h1 id="whatsnew-title"></h1>
