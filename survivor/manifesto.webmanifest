@@ -1,7 +1,7 @@
 {
   "name": "Survivor",
   "short_name": "Survivor",
-  "description": "Está frio lá fora. Consegue acender a fogueira?",
+  "description": "Está frio lá fora, e você não é a única pessoa perdida na neve.",
   "lang": "pt-BR",
   "id": "/survivor/",
   "start_url": "./",
