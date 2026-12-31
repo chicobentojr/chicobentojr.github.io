@@ -22,8 +22,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9541e' d='M16 1c2 7 10 9 10 19a10 10 0 0 1-20 0c0-5 3-7 4-11 3 1 4 3 4 5 2-3 3-8 2-13z'/%3E%3Cpath fill='%23ffe28a' d='M16 16c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z'/%3E%3C/svg%3E">
   <!-- "Instalar o jogo". Os ícones dele são gerados ao publicar, por icones.mjs. -->
   <link rel="manifest" href="./manifesto.webmanifest">
-  <script type="module" crossorigin src="./assets/index-BVzLf2TG.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-o08q5iD0.css">
+  <script type="module" crossorigin src="./assets/index-Dx7d9AQF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BT2XGniB.css">
 </head>
 <body>
   <canvas id="field" aria-label="Campo do jogo. Mova com as setas ou WASD."></canvas>
@@ -228,9 +228,10 @@
     <div class="top">
       <h1 id="progress-title">Progresso</h1>
       <div role="tablist" aria-labelledby="progress-title">
-        <button type="button" role="tab" id="tab-next" aria-controls="panel-next" data-icon="progress">Próximo passo</button>
+        <button type="button" role="tab" id="tab-next" aria-controls="panel-next" data-icon="progress">Objetivos</button>
         <button type="button" role="tab" id="tab-stock" aria-controls="panel-stock" data-icon="log">Recursos</button>
         <button type="button" role="tab" id="tab-crew" aria-controls="panel-crew" data-icon="crew">Ajudantes</button>
+        <button type="button" role="tab" id="tab-letters" aria-controls="panel-letters" data-icon="letter" hidden>Cartas</button>
       </div>
     </div>
     <div role="tabpanel" id="panel-next" aria-labelledby="tab-next" tabindex="0">
@@ -249,7 +250,17 @@
       <p>O ganho por minuto cai se você colhe no mesmo lugar que eles.</p>
       <ul id="crew-list"></ul>
     </div>
+    <div role="tabpanel" id="panel-letters" aria-labelledby="tab-letters" tabindex="0" hidden>
+      <p>Toque em uma carta para reler.</p>
+      <ul id="letter-list"></ul>
+    </div>
     <div class="actions"><button type="button" id="close-progress" class="primary">Voltar</button></div>
+  </dialog>
+  <dialog id="paper" aria-labelledby="paper-number" aria-describedby="paper-text paper-gift">
+    <p id="paper-number"></p>
+    <p id="paper-text"></p>
+    <p id="paper-gift"></p>
+    <div class="actions"><button type="button" id="close-paper" class="primary" autofocus></button></div>
   </dialog>
   <dialog id="away" aria-labelledby="away-title">
     <h1 id="away-title">Enquanto você esteve fora</h1>
