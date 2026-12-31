@@ -22,8 +22,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9541e' d='M16 1c2 7 10 9 10 19a10 10 0 0 1-20 0c0-5 3-7 4-11 3 1 4 3 4 5 2-3 3-8 2-13z'/%3E%3Cpath fill='%23ffe28a' d='M16 16c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z'/%3E%3C/svg%3E">
   <!-- "Instalar o jogo". Os ícones dele são gerados ao publicar, por icones.mjs. -->
   <link rel="manifest" href="./manifesto.webmanifest">
-  <script type="module" crossorigin src="./assets/index-wR-qayqt.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-FBVaszF6.css">
+  <script type="module" crossorigin src="./assets/index-CgzdAVfZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BmqNYs9W.css">
 </head>
 <body>
   <canvas id="field" aria-label="Campo do jogo. Mova com as setas ou WASD."></canvas>
@@ -66,8 +66,10 @@
         <input id="hello-name" type="text" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="hello-random hello-note">
       </label>
       <p id="hello-random"></p>
-      <div class="actions"><button class="primary" id="hello-play" data-icon="play" autofocus>Jogar</button></div>
-      <p id="hello-note" hidden>O jogo envia seu nome, seu progresso e dados de desempenho para o autor. Dá para desligar na pausa.</p>
+      <div class="actions"><button class="primary" id="hello-play" data-icon="play" autofocus>Jogar</button>
+        <button type="button" id="have-account" class="plain" hidden>Já tenho conta</button></div>
+      <p id="hello-note" hidden>O jogo envia seu nome, seu progresso e dados de desempenho para o autor. Dá para desligar nas opções da pausa.</p>
+      <p class="fine"><a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>
     </form>
   </dialog>
   <dialog id="menu" aria-labelledby="menu-title">
@@ -75,14 +77,31 @@
     <p id="menu-lead"></p>
     <div class="actions">
       <button type="button" id="resume" class="primary" data-icon="play" autofocus><span id="resume-label">Continuar</span></button>
+    </div>
+    <button type="button" id="account-card" class="link-card" data-icon="cloud" hidden><span><b id="card-title"></b> <span id="card-note"></span></span></button>
+    <div class="actions two">
       <button type="button" id="open-progress" data-icon="progress">Progresso</button>
       <button type="button" id="open-talk" data-icon="talk" hidden><span id="open-talk-label"></span></button>
-      <button type="button" id="install" data-icon="fire" hidden>Instalar o jogo</button>
-      <button type="button" id="copy" data-icon="copy" hidden>Copiar resultado</button>
-      <button type="button" id="sound" data-icon="sound" aria-pressed="true"><span id="sound-label">Som ligado</span></button>
+      <button type="button" id="open-options" data-icon="options">Opções</button>
       <button type="button" id="restart" data-icon="restart">Reiniciar</button>
     </div>
-    <p id="copy-status" role="status"></p>
+    <section id="support" aria-label="Apoio" hidden>
+      <p>O Survivor é de graça e feito nas horas vagas. Se quiser ajudar a manter o jogo, qualquer valor vale.</p>
+      <a class="support-link" target="_blank" rel="noopener noreferrer" data-icon="heart">Apoiar o jogo<span class="sr">, abre o LivePix em outra aba</span></a>
+    </section>
+  </dialog>
+  <dialog id="invite" aria-labelledby="invite-title">
+    <span class="heart" data-icon="heart" aria-hidden="true"></span>
+    <h1 id="invite-title" tabindex="-1" autofocus></h1>
+    <p>Que bom ter você por aqui. O Survivor é de graça e feito nas horas vagas. Se ele te divertiu, considere apoiar o jogo. Qualquer valor ajuda.</p>
+    <div class="actions">
+      <a class="support-link primary" target="_blank" rel="noopener noreferrer">Apoiar o jogo<span class="sr">, abre o LivePix em outra aba</span></a>
+      <button type="button" id="close-invite">Agora não</button>
+    </div>
+  </dialog>
+  <dialog id="options" aria-labelledby="options-title">
+    <h1 id="options-title" tabindex="-1" autofocus>Opções</h1>
+    <label class="switch">Som <input id="sound" type="checkbox" role="switch"></label>
     <p id="silent" hidden>Sem som? No iPhone, o modo silencioso também cala o jogo.</p>
     <label class="field" id="nickname-field">Seu nome ou apelido
       <input id="nickname" type="text" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done">
@@ -91,10 +110,64 @@
       <p id="sharing-note"></p>
       <label class="check"><input id="share" type="checkbox"> Enviar meus resultados</label>
     </section>
+    <div class="actions">
+      <button type="button" id="install" data-icon="fire" hidden>Instalar o jogo</button>
+      <button type="button" id="copy" data-icon="copy" hidden>Copiar resultado</button>
+    </div>
+    <p id="copy-status" role="status"></p>
     <details id="report" hidden>
       <summary>Ver resultado</summary>
       <pre id="report-text"></pre>
     </details>
+    <div class="actions"><button type="button" id="close-options" class="primary">Voltar</button></div>
+    <p class="fine"><a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>
+  </dialog>
+  <dialog id="account" aria-labelledby="account-title">
+    <svg class="scene" viewBox="0 0 416 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#1d2a3a" d="M0 0h416v120H0z"/>
+      <g fill="#fff" opacity=".75"><circle cx="38" cy="24" r="2"/><circle cx="92" cy="50" r="1.500"/><circle cx="140" cy="18" r="1.700"/><circle cx="268" cy="22" r="1.500"/><circle cx="318" cy="46" r="2"/><circle cx="380" cy="20" r="1.700"/></g>
+      <path fill="#35506b" d="M0 88q70-34 150-12t150-6 116 8v42H0z"/>
+      <g fill="#2f6b4a"><path d="M56 40l24 36H66l20 28H26l20-28H32z"/><path d="M112 58l17 26h-9l14 20H90l14-20h-9z"/><path d="M356 36l25 38h-14l21 30h-64l21-30h-14z"/><path d="M300 60l16 24h-9l13 20h-40l13-20h-9z"/></g>
+      <g fill="#eef3f8"><path d="M56 40l11 17q-6 4-11 0t-11 0z"/><path d="M112 58l8 12q-4 3-8 0t-8 0z"/><path d="M356 36l12 18q-6 4-12 0t-12 0z"/><path d="M300 60l7 11q-4 3-7 0t-7 0z"/></g>
+      <path fill="#eef3f8" d="M0 102q100-14 208-6t208-2v26H0z"/>
+      <circle cx="208" cy="76" r="44" fill="#f0a02c" opacity=".2"/><circle cx="208" cy="78" r="28" fill="#f0a02c" opacity=".25"/>
+    </svg>
+    <span class="scene-fire" data-icon="fire" aria-hidden="true"></span>
+    <h1 id="account-title" tabindex="-1" autofocus></h1>
+    <div id="account-out">
+      <p id="account-lead"></p>
+      <div class="actions">
+        <button type="button" id="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-.580 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.480-1.450-.760-2.990-.760-4.590s.270-3.140.760-4.590l-7.980-6.190C.920 16.460 0 20.120 0 24c0 3.880.920 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Continuar com o Google</button>
+      </div>
+      <p class="fine">Ao entrar, guardamos seu nome, seu e&#8209;mail e seu jogo. <a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>
+      <p id="account-tried" class="fine" hidden>Se não funcionar, abra o jogo no navegador do celular.</p>
+    </div>
+    <div id="account-in" hidden>
+      <p id="account-mail"></p>
+      <p class="link-card" data-icon="cloud"><span><b>Jogo na conta</b> <span id="account-saved"></span></span></p>
+      <section id="kept-games" aria-labelledby="kept-games-title" hidden>
+        <h2 id="kept-games-title">Jogos guardados</h2>
+        <ul id="kept-games-list"></ul>
+      </section>
+      <div class="actions two">
+        <button type="button" id="account-leave">Sair deste aparelho</button>
+        <button type="button" id="account-erase" class="danger-button">Apagar minha conta</button>
+      </div>
+    </div>
+    <p id="account-status" role="status"></p>
+    <div class="actions"><button type="button" id="close-account">Voltar</button></div>
+    <p class="fine for-linked"><a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>
+  </dialog>
+  <dialog id="games" aria-labelledby="games-title">
+    <h1 id="games-title" tabindex="-1">Qual jogo você quer continuar?</h1>
+    <div id="games-list"></div>
+    <p class="fine">O outro fica guardado por até 30 dias, em Minha conta.<span id="games-full" hidden> Como já há três guardados, o mais antigo sai.</span></p>
+    <div class="actions"><button type="button" id="games-later">Decidir depois</button></div>
+  </dialog>
+  <dialog id="sure" aria-labelledby="sure-title" aria-describedby="sure-text">
+    <h1 id="sure-title"></h1>
+    <div id="sure-text"></div>
+    <div class="actions"><button type="button" id="sure-yes"></button><button type="button" id="sure-no"></button></div>
   </dialog>
   <dialog id="talk" aria-labelledby="talk-title">
     <h1 id="talk-title" tabindex="-1" autofocus>Fale com quem fez o jogo</h1>
@@ -131,7 +204,7 @@
     <h1 id="wipe-title">Apagar seu jogo?</h1>
     <p id="wipe-lead"></p>
     <ul id="wipe-list" class="lines"></ul>
-    <p>Não dá para desfazer.</p>
+    <p id="wipe-note">Não dá para desfazer.</p>
     <div class="actions">
       <button type="button" id="keep" class="primary" data-icon="play" autofocus>Continuar jogando</button>
       <button type="button" id="erase" aria-disabled="true"></button>
@@ -170,6 +243,7 @@
     <p id="away-total"></p>
     <div class="actions"><button type="button" id="close-away" class="primary" autofocus>Continuar</button></div>
   </dialog>
+  <p id="opening" role="status" hidden>Conferindo sua conta…</p>
   <p id="fatal" role="alert" hidden></p>
 </body>
 </html>
