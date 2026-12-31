@@ -22,8 +22,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9541e' d='M16 1c2 7 10 9 10 19a10 10 0 0 1-20 0c0-5 3-7 4-11 3 1 4 3 4 5 2-3 3-8 2-13z'/%3E%3Cpath fill='%23ffe28a' d='M16 16c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z'/%3E%3C/svg%3E">
   <!-- "Instalar o jogo". Os ícones dele são gerados ao publicar, por icones.mjs. -->
   <link rel="manifest" href="./manifesto.webmanifest">
-  <script type="module" crossorigin src="./assets/index-CgzdAVfZ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BmqNYs9W.css">
+  <script type="module" crossorigin src="./assets/index-BVzLf2TG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-o08q5iD0.css">
 </head>
 <body>
   <canvas id="field" aria-label="Campo do jogo. Mova com as setas ou WASD."></canvas>
@@ -79,6 +79,7 @@
       <button type="button" id="resume" class="primary" data-icon="play" autofocus><span id="resume-label">Continuar</span></button>
     </div>
     <button type="button" id="account-card" class="link-card" data-icon="cloud" hidden><span><b id="card-title"></b> <span id="card-note"></span></span></button>
+    <button type="button" id="friend" class="link-card" data-icon="crew"><span><b>Convidar um amigo</b> <span>Mande o seu link</span></span></button>
     <div class="actions two">
       <button type="button" id="open-progress" data-icon="progress">Progresso</button>
       <button type="button" id="open-talk" data-icon="talk" hidden><span id="open-talk-label"></span></button>
@@ -103,6 +104,8 @@
     <h1 id="options-title" tabindex="-1" autofocus>Opções</h1>
     <label class="switch">Som <input id="sound" type="checkbox" role="switch"></label>
     <p id="silent" hidden>Sem som? No iPhone, o modo silencioso também cala o jogo.</p>
+    <label class="switch">Dicas <input id="tips" type="checkbox" role="switch"></label>
+    <label class="switch">Objetivo automático <input id="auto-pin" type="checkbox" role="switch"></label>
     <label class="field" id="nickname-field">Seu nome ou apelido
       <input id="nickname" type="text" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done">
     </label>
@@ -112,13 +115,7 @@
     </section>
     <div class="actions">
       <button type="button" id="install" data-icon="fire" hidden>Instalar o jogo</button>
-      <button type="button" id="copy" data-icon="copy" hidden>Copiar resultado</button>
     </div>
-    <p id="copy-status" role="status"></p>
-    <details id="report" hidden>
-      <summary>Ver resultado</summary>
-      <pre id="report-text"></pre>
-    </details>
     <div class="actions"><button type="button" id="close-options" class="primary">Voltar</button></div>
     <p class="fine"><a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>
   </dialog>
@@ -182,6 +179,16 @@
       <button type="button" id="close-talk">Voltar</button>
     </div>
   </dialog>
+  <dialog id="send-friend" aria-labelledby="send-friend-title">
+    <h1 id="send-friend-title" tabindex="-1" autofocus>Convidar um amigo</h1>
+    <label class="field" for="friend-text">Sua mensagem (pode mudar)</label>
+    <textarea id="friend-text" rows="5" autocapitalize="sentences" placeholder="Sem mensagem: vai só o link"></textarea>
+    <div class="actions">
+      <p id="friend-status" role="status"></p>
+      <button type="button" id="friend-send" class="primary">Enviar</button>
+      <button type="button" id="close-friend">Voltar</button>
+    </div>
+  </dialog>
   <dialog id="thanks" aria-labelledby="thanks-title">
     <span class="done" aria-hidden="true">✓</span>
     <h1 id="thanks-title">Recebido, obrigado!</h1>
@@ -191,13 +198,20 @@
   <dialog id="whatsnew" aria-labelledby="whatsnew-title">
     <h1 id="whatsnew-title"></h1>
     <ul id="whatsnew-list" class="lines"></ul>
+    <section id="since" aria-labelledby="since-title" hidden>
+      <h2 id="since-title">Desde a sua última visita</h2>
+      <ul id="since-list" class="lines"></ul>
+    </section>
     <div id="app-box">
       <span class="face" data-icon="fire"></span>
       <p><b>Jogue como aplicativo</b><br>Ícone na tela inicial, tela maior e o mesmo progresso.</p>
     </div>
-    <div class="actions">
-      <button type="button" id="install-now" class="blue" data-icon="install">Instalar o jogo</button>
-      <button type="button" id="close-whatsnew"></button>
+    <div class="foot">
+      <label class="check"><input id="read-news" type="checkbox"> Li as novidades</label>
+      <div class="actions">
+        <button type="button" id="install-now" class="blue" data-icon="install">Instalar o jogo</button>
+        <button type="button" id="close-whatsnew"></button>
+      </div>
     </div>
   </dialog>
   <dialog id="wipe" aria-labelledby="wipe-title">
